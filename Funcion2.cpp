@@ -1,25 +1,33 @@
-/* Escriba una funcion nombrada calc_años() que tenga un parámetro entero que represente al número total
-de días desde fecha 1/1/2000 y parámetro de referencia nombradas año, mes y día. La función es calcular el año,
-mes y día actual para el número dado de días que se le transmitan. Usando las referencias, la función deberá alterar
-en forma directa los argumentos respectivos en la función que llama. Para este problema suponga que cada año tiene 365 días 
-y cada mes tiene 30 días. */
+/*Paso de parámetro de vector 
+Parametro de funcion: 
+void nombreDefuncion(tipo nombreArreglo[],int tamañoArreglo)
+
+Llamada la funcion 
+nombreDefuncion(nombreArreglo, tamañoArreglo)
+
+//Cuadrados de los elementos del vector*/
 #include<iostream>
 #include<conio.h>
-void calc_anios(int,int&,int&,int&);
-using namespace std;
-int main(){
-    int totalDias,anio,mes,dia;
-cout<<"Digite el numero total de dias: ";
-cin>>totalDias;
-calc_anios(totalDias,anio,mes,dia);
-cout<<"La fecha actual es: "<<dia+1<<"/"<<mes+1<<"/"<<anio+2000<<endl;
 
+using namespace std;
+void cuadrado(int vec[], int );
+void muestra(int vec[], int);
+int main(){
+const int TAM=5;
+int vec[TAM] = {1,2,3,4,5};
+cuadrado (vec, TAM);
+muestra (vec, TAM);
 getch();
 return 0;
 }
-void calc_anios(int totalDias,int& anio,int& mes,int& dia){
-    anio= totalDias/365;
-    totalDias %= 365;
-    mes=totalDias/30;
-    dia= totalDias%30;
+void cuadrado(int vec[], int tam){
+    for(int i=0; i<tam; i++){
+        vec[i] = vec[i] * vec[i];
+
+    }
+}
+void muestra(int vec[], int tam){
+    for(int i=0; i<tam; i++){
+        cout<<vec[i]<<" ";
+    }
 }
