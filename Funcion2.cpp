@@ -1,33 +1,30 @@
-/*Paso de parámetro de vector 
-Parametro de funcion: 
-void nombreDefuncion(tipo nombreArreglo[],int tamañoArreglo)
-
-Llamada la funcion 
-nombreDefuncion(nombreArreglo, tamañoArreglo)
-
-//Cuadrados de los elementos del vector*/
-#include<iostream>
+/*Realice una función que tome como parámetros un vector de números enteros y devuelva la suma de sus elementos*/
+#include <iostream>
 #include<conio.h>
-
 using namespace std;
-void cuadrado(int vec[], int );
-void muestra(int vec[], int);
-int main(){
-const int TAM=5;
-int vec[TAM] = {1,2,3,4,5};
-cuadrado (vec, TAM);
-muestra (vec, TAM);
-getch();
-return 0;
-}
-void cuadrado(int vec[], int tam){
-    for(int i=0; i<tam; i++){
-        vec[i] = vec[i] * vec[i];
+void pedirDatos();
+int vec[100],tam;
+int calcularSuma(int vec[],int tam);
 
-    }
+int main(){
+pedirDatos();
+cout<<"La suma de los elementos del vector es: "<<calcularSuma(vec,tam)<<endl;
+    getch();
+    return 0;
 }
-void muestra(int vec[], int tam){
+void pedirDatos(){
+cout<<"Ingrese el número de elementos del vector: ";
+cin>>tam;
+for (int i=0;i<tam;i++){
+    cout<<i+1<<". Ingrese un número: ";
+    cin>>vec[i];
+}
+}
+int calcularSuma(int vec[],int tam){
+    int suma=0;
+
     for(int i=0; i<tam; i++){
-        cout<<vec[i]<<" ";
+        suma+=vec[i];
     }
+return suma;
 }
