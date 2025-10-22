@@ -1,46 +1,27 @@
-/* Realice un funcion que dada una matriz y un número de fila de la matriz devuelva el menor
-de los elementos almacenados en dicha fila*/
+/* Paso de parámetros de una estructura*/
 #include <iostream>
 #include<conio.h>
 using namespace std;
-
+struct Persona{
+    char nombre[30];
+    int edad;
+}p1;
 void pedirDatos();
-int m[100][100],nfilas,ncol;
-int comprobarElemento(int m[][100],int,int);
+void mostrarDatos(Persona);
 int main(){
 
 pedirDatos();
-cout<<"El menor elemento de la fila es: "<<comprobarElemento(m,nfilas,ncol);
-
+mostrarDatos(p1);
     getch();
     return 0;
 }
 void pedirDatos(){
-    cout<<"Digite el numero de filas: ";
-     cin>>nfilas;
-    cout<<"Digite el numero de columnas: ";
-     cin>>ncol;
-    for(int i=0;i<nfilas;i++){
-        for(int j=0;j<ncol;j++){
-            cout<<"Digite un numero["<<i<<"]["<<j<<"]: ";
-             cin>>m[i][j];
-        }
-    }
+    cout<<"Ingrese su nombre: ";
+    cin.getline(p1.nombre,30,'\n');
+    cout<<"Ingrese su edad: ";
+    cin>>p1.edad;
 }
-int comprobarElemento(int m[][100],int nfilas,int ncol){
-int fila,menor=99999;
-
-cout<<"Digite la fila a comprobar: ";
- cin>>fila;
-
- for(int i=0;i<ncol;i++){
-    for(int j=0;j<nfilas;j++){
-        if(i==fila){
-            if(m[i][j]<menor){
-                menor=m[i][j];
-            }
-        }
-    }
- }
-    return menor;
+void mostrarDatos(Persona p){
+    cout<<"\nNombre: "<<p.nombre;
+    cout<<"\nEdad: "<<p.edad;
 }
