@@ -1,47 +1,43 @@
-/* Paso de parámetros tipo matriz 
-Elevar al cuadrado todos los elementos de una matriz*/
+/* Desarrollar una función que determine si una matriz es simétrica o no.
+Una matriz simétrica: A=A^t
+La matriz debe ser cuadrada.
+ Aij= Aji*/
 #include <iostream>
 #include<conio.h>
 using namespace std;
-void mostrarMatriz(int m[][4],int,int);
-void calcularCuadrado(int m[][4],int,int);
-void mostrarElevacion(int m[][4],int,int);
+void pedirDatos();
+void ComSimetria(int m[][100],int,int);
+int m[100][100],filas,columnas;
 int main(){
-const int NFILAS=3;
-const int NCOLUMNAS=4;
-int m[NFILAS][NCOLUMNAS]={ {1,2,3,4},
-                         {5,6,7,8},
-                         {9,10,11,12} };
-mostrarMatriz(m,NFILAS,NCOLUMNAS);
-    //Elevar al cuadrado todos los elementos de la matriz
-calcularCuadrado(m,NFILAS,NCOLUMNAS);
-mostrarElevacion(m,NFILAS,NCOLUMNAS);
-    getch();
+    pedirDatos();
+    ComSimetria(m,filas,columnas);
+getch();
     return 0;
 }
-void mostrarMatriz(int m[][4],int nfilas,int ncolumnas){
-    cout<<"Mostrando matriz original: \n";
-    for(int i=0;i<nfilas;i++){
-        for(int j=0;j<ncolumnas;j++){
-            cout<<m[i][j]<<" ";
+void pedirDatos(){
+    cout<<"Digite el numero de filas: ";
+     cin>>filas;
+    cout<<"Digite el numero de columnas: ";
+     cin>>columnas;
+    for(int i=0; i<filas; i++){
+        for(int j=0; j<columnas; j++){
+            cout<<"Digite un numero["<<i<<"]["<<j<<"]: ";
+             cin>>m[i][j];
         }
-        cout<<endl;
     }
 }
-void calcularCuadrado(int m[][4],int nfilas,int ncolumnas){
-    for(int i=0;i<nfilas;i++){
-        for(int j=0;j<ncolumnas;j++){
-            m[i][j]=m[i][j]*m[i][j];
+void ComSimetria(int m[][100],int nfila,int ncol){
+    if(nfila==ncol){
+        for(int i=0; i<nfila; i++){
+            for(int j=0; j<ncol; j++){
+                if(m[i][j]==m[j][i]){
+                    cont++;
+                }
+                }
+            }
         }
-        cout<<endl;
-    }
-}
-void mostrarElevacion(int m[][4],int nfilas,int ncolumnas){
-    cout<<"Mostrando matriz elevada al cuadrado: \n";
-    for(int i=0;i<nfilas;i++){ 
-        for(int j=0;j<ncolumnas;j++){
-            cout<<m[i][j]<<" ";
-        }
-        cout<<endl;
-    }
-}
+        if(cont ==(nfila*ncol)){
+            cout<<"La matriz es simetrica";
+        }else{
+            cout<<"La matriz no es simetrica";
+}}
