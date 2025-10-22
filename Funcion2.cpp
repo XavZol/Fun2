@@ -1,27 +1,42 @@
-/* Paso de parámetros de una estructura*/
+/* Suma de números complejos*/
 #include <iostream>
 #include<conio.h>
 using namespace std;
-struct Persona{
-    char nombre[30];
-    int edad;
-}p1;
-void pedirDatos();
-void mostrarDatos(Persona);
-int main(){
+struct Complejo{
+    float real, imaginaria;
+}z1,z2;
 
-pedirDatos();
-mostrarDatos(p1);
-    getch();
-    return 0;
+//prototipos de funciones
+void pedirDatos();
+Complejo suma(Complejo,Complejo);
+void muestra(Complejo);
+
+int main(){
+    pedirDatos();
+    Complejo x = suma (z1, z2); //llamada a la función suma
+    muestra(x); //llamada a la función muestra
+
+getch();
+return 0;
 }
+
 void pedirDatos(){
-    cout<<"Ingrese su nombre: ";
-    cin.getline(p1.nombre,30,'\n');
-    cout<<"Ingrese su edad: ";
-    cin>>p1.edad;
+    cout<<"Digite los datos para el primer número complejo: "<<endl;
+    cout<<"Parte real: "; cin>>z1.real;
+    cout<<"Parte imaginaria: "; cin>>z1.imaginaria;
+
+    cout<<"\nDigite los datos para el segundo número complejo: "<<endl;
+    cout<<"Parte real: "; cin>>z2.real;
+    cout<<"Parte imaginaria: "; cin>>z2.imaginaria;
+
 }
-void mostrarDatos(Persona p){
-    cout<<"\nNombre: "<<p.nombre;
-    cout<<"\nEdad: "<<p.edad;
+Complejo suma(Complejo z1,Complejo z2){
+    z1.real += z2.real;
+    z1.imaginaria += z2.imaginaria;
+
+    return z1;
+}
+void muestra(Complejo x){
+    cout<<"\n El resultado de la suma es: "<<endl;
+    cout<<x.real<<" , "<<x.imaginaria<<"i"<<endl;
 }
