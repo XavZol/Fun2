@@ -1,42 +1,46 @@
-/* Suma de números complejos*/
+/* Escriba una función que llamada mayor() devuelva la fecha mas reciente de cualquier parde fechas que se le transmitan, si 
+se transmiten las fechas 10/08/2005 y 11/03/2015 a mayor(), será devuelta la segunda fecha*/
 #include <iostream>
 #include<conio.h>
 using namespace std;
-struct Complejo{
-    float real, imaginaria;
-}z1,z2;
+struct Fecha{
+    int dia;
+    int mes;
+    int anio;
+}f1, f2;
 
-//prototipos de funciones
 void pedirDatos();
-Complejo suma(Complejo,Complejo);
-void muestra(Complejo);
-
+Fecha mayor(Fecha, Fecha);
+void muestra(Fecha);
 int main(){
-    pedirDatos();
-    Complejo x = suma (z1, z2); //llamada a la función suma
-    muestra(x); //llamada a la función muestra
-
-getch();
-return 0;
+pedirDatos();
+Fecha x = mayor(f1,f2);
+muestra(x);
+    getch();
+    return 0;
 }
-
 void pedirDatos(){
-    cout<<"Digite los datos para el primer número complejo: "<<endl;
-    cout<<"Parte real: "; cin>>z1.real;
-    cout<<"Parte imaginaria: "; cin>>z1.imaginaria;
+    cout<<"Digite la primera fecha: "<<endl;
+    cout<<"Dia: "; cin>>f1.dia;
+    cout<<"Mes: "; cin>>f1.mes;
+    cout<<"Anio: "; cin>>f1.anio;
 
-    cout<<"\nDigite los datos para el segundo número complejo: "<<endl;
-    cout<<"Parte real: "; cin>>z2.real;
-    cout<<"Parte imaginaria: "; cin>>z2.imaginaria;
+    cout<<"\nDigite la segunda fecha: "<<endl;
+    cout<<"Dia: "; cin>>f2.dia;
+    cout<<"Mes: "; cin>>f2.mes;
+    cout<<"Anio: "; cin>>f2.anio;
+}
+Fecha mayor(Fecha f1,Fecha f2){
+Fecha mayorFecha;	
+    if((f1.anio>=f2.anio) && (f1.mes>=f2.mes) && (f1.dia>=f2.dia)){ //Si la primera fecha es mayor o igual a la segunda fecha
+    mayorFecha=f1;
+    }
+    else{
+        mayorFecha=f2;
+    }
+return mayorFecha;
 
 }
-Complejo suma(Complejo z1,Complejo z2){
-    z1.real += z2.real;
-    z1.imaginaria += z2.imaginaria;
-
-    return z1;
-}
-void muestra(Complejo x){
-    cout<<"\n El resultado de la suma es: "<<endl;
-    cout<<x.real<<" , "<<x.imaginaria<<"i"<<endl;
+void muestra(Fecha x){
+    cout<<"\nLa fecha mas reciente es: "<<x.dia<<"/"<<x.mes<<"/"<<x.anio;
 }
