@@ -1,32 +1,26 @@
-/* Realice una funcion recursiva que sume los primeros n enteros positivos Nota: para plantear la función 
-recursiva tenga en cuenta que la suma pueda expresarse mediante la siguiente recurrencia:*/
-#include<iostream>
-#include<conio.h>
+/* Realice una función recursiva para la serie Fibonacci */
+#include <iostream>
+#include <conio.h>
 using namespace std;
-
-int sumar(int);
-
+int fibonacci(int);
 int main(){
 int nElementos;
-
 do{
-    cout<<"Digite el numero de elementos a sumar: ";
+    cout<<"Digite el numero de elementos: ";
     cin>>nElementos;
-} while(nElementos<=0);
-
-cout<<"\nLa suma es: "<<sumar(nElementos)<<endl;
-
+}while(nElementos<=0);
+cout<<"Serie de Fibonacci: "<<endl;
+for(int i=0; i<nElementos; i++){
+    cout<<fibonacci(i)<<" , ";
+}
     getch();
     return 0;
 }
-//funcion recursiva para sumar los primeros n enteros positivos
-int sumar(int n){
-
-    int suma=0;
-    if(n==1){ //caso base
-        suma=1;
-    } else{//caso general
-        suma=n+sumar(n-1);
+int fibonacci(int n){ //retornar en cada condicional
+    if(n<2){
+        return n;
     }
-    return suma;
+    else {
+      return fibonacci(n-1)+fibonacci(n-2);
+    }
 }
