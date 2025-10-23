@@ -1,26 +1,27 @@
-/* Realice una función recursiva para la serie Fibonacci */
+/* Escriba una función recursiva que calcule un número elevado a una potencia 
+entera mayor o igual que cero: x^y*/
 #include <iostream>
-#include <conio.h>
+#include<conio.h>
 using namespace std;
-int fibonacci(int);
+
+//prototipo de la función
+int potencia(int,int);
 int main(){
-int nElementos;
-do{
-    cout<<"Digite el numero de elementos: ";
-    cin>>nElementos;
-}while(nElementos<=0);
-cout<<"Serie de Fibonacci: "<<endl;
-for(int i=0; i<nElementos; i++){
-    cout<<fibonacci(i)<<" , ";
-}
+int base, exponente;
+cout<<"Digite la base: "; cin>>base;
+cout<<"Digite el exponente: "; cin>>exponente;
+
+cout<<"\nPotencia de " <<base<<" Elevado a "<<exponente<<" es: "<<potencia(base,exponente) <<endl;
+
     getch();
     return 0;
 }
-int fibonacci(int n){ //retornar en cada condicional
-    if(n<2){
-        return n;
+int potencia(int x, int y){
+    int pot;
+    if(y==1){
+        pot =x;
+    } else {
+        pot = x * potencia(x, y - 1);
     }
-    else {
-      return fibonacci(n-1)+fibonacci(n-2);
-    }
+    return pot;
 }
