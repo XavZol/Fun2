@@ -1,27 +1,26 @@
-/* Escriba una función recursiva que calcule un número elevado a una potencia 
-entera mayor o igual que cero: x^y*/
+/* Escriba una función escribeNumeros(int ini, int fin) que devuelva la salida estándar los números del ini y fin
+Escriba una version que ecriba los numeros en orden ascendente.*/
 #include <iostream>
 #include<conio.h>
 using namespace std;
 
-//prototipo de la función
-int potencia(int,int);
+int escribeNumeros(int,int);
+
 int main(){
-int base, exponente;
-cout<<"Digite la base: "; cin>>base;
-cout<<"Digite el exponente: "; cin>>exponente;
-
-cout<<"\nPotencia de " <<base<<" Elevado a "<<exponente<<" es: "<<potencia(base,exponente) <<endl;
-
+int ini,fin;
+cout<<"Ingrese el numero inicial: ";
+cin>>ini;   
+cout<<"Ingrese el numero final: ";
+cin>>fin;
+for (int i=ini; i<=fin; i++){
+    cout<<escribeNumeros(i,fin)<<" ";
+}
     getch();
     return 0;
 }
-int potencia(int x, int y){
-    int pot;
-    if(y==1){
-        pot =x;
-    } else {
-        pot = x * potencia(x, y - 1);
+int escribeNumeros(int ini, int fin){
+    if(ini == fin){
+        return ini;
     }
-    return pot;
+    return escribeNumeros(ini,fin-1);
 }
